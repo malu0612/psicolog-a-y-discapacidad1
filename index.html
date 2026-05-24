@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Guía sobre procesos y estrategias de intervención psicológica en discapacidad intelectual, dirigida a personas con discapacidad, sus familias y cuidadores.">
+  <title>Discapacidad Intelectual — Intervención Psicológica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Fredoka+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-light: #E1F5EE;
+      --green-mid: #9FE1CB;
+      --green: #1D9E75;
+      --green-dark: #0F6E56;
+      --green-darker: #085041;
+      --green-deepest: #04342C;
+      --text: #1a1a1a;
+      --text-muted: #555;
+      --bg: #fff;
+      --bg-secondary: #f6f8f7;
+      --border: rgba(0,0,0,0.1);
+      --radius-md: 8px;
+      --radius-lg: 14px;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--bg-secondary);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--green) 0%, var(--green-darker) 100%);
+      padding: 4rem 2rem 5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 280px; height: 280px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.06);
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -40px;
+      width: 320px; height: 320px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.04);
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      color: var(--green-mid);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 20px;
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 {
+      font-family: 'Fredoka One', sans-serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      color: #fff;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--green-mid);
+      max-width: 580px;
+      margin: 0 auto 2rem;
+      line-height: 1.65;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-pills {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-pill {
+      background: rgba(255,255,255,0.13);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 30px;
+      padding: 8px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: 'Nunito', sans-serif;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .hero-pill:hover { background: rgba(255,255,255,0.24); }
+    .hero-pill i { font-size: 16px; }
+
+    /* ── NAV TABS ── */
+    .nav-wrap {
+      background: #fff;
+      border-bottom: 1.5px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-tabs {
+      display: flex;
+      gap: 2px;
+      padding: 0 1.5rem;
+      max-width: 900px;
+      margin: 0 auto;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      padding: 14px 20px;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: 'Nunito', sans-serif;
+      border: none;
+      background: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+      margin-bottom: -1.5px;
+      transition: color 0.15s;
+    }
+    .tab-btn:hover { color: var(--green-dark); }
+    .tab-btn.active { color: var(--green-dark); border-bottom-color: var(--green); }
+    .tab-btn i { font-size: 16px; vertical-align: -2px; margin-right: 5px; }
+
+    /* ── CONTENT ── */
+    .content {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 3rem;
+    }
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .section-title {
+      font-family: 'Fredoka One', sans-serif;
+      font-size: 1.85rem;
+      color: var(--green-darker);
+      margin-bottom: 0.4rem;
+    }
+    .section-lead {
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      line-height: 1.65;
+      max-width: 680px;
+    }
+
+    /* ── CARDS ── */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      transition: box-shadow 0.2s;
+    }
+    .card:hover { box-shadow: 0 4px 18px rgba(0,0,0,0.07); }
+    .card-icon {
+      width: 46px; height: 46px;
+      border-radius: 12px;
+      background: var(--green-light);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 0.85rem;
+      font-size: 22px;
+      color: var(--green-dark);
+    }
+    .card h3 { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 0.45rem; }
+    .card p { font-size: 13.5px; color: var(--text-muted); line-height: 1.55; }
+
+    /* ── HIGHLIGHT BOX ── */
+    .highlight-box {
+      background: var(--green-light);
+      border-left: 4px solid var(--green);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: 1.1rem 1.35rem;
+      margin-bottom: 1.35rem;
+    }
+    .highlight-box p { font-size: 14.5px; color: var(--green-deeper, #085041); line-height: 1.65; }
+    .highlight-box strong { color: var(--green-dark); }
+
+    /* ── MODEL BLOCK ── */
+    .model-block {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .model-header { display: flex; align-items: center; gap: 12px; margin-bottom: 0.85rem; flex-wrap: wrap; }
+    .model-badge {
+      background: var(--green);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 13px;
+      border-radius: 20px;
+    }
+    .model-block h3 { font-size: 16px; font-weight: 700; color: var(--text); }
+    .model-block p { font-size: 14px; color: var(--text-muted); line-height: 1.65; margin-bottom: 0.5rem; }
+
+    /* ── PILARES ── */
+    .pilares { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 0.85rem; }
+    .pilar-tag {
+      background: var(--green-mid);
+      color: var(--green-deepest);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 14px;
+      border-radius: 20px;
+      display: flex; align-items: center; gap: 5px;
+    }
+
+    /* ── LEVELS ── */
+    .levels-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 0.85rem;
+      margin-top: 0.75rem;
+    }
+    .level-box {
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      text-align: center;
+    }
+    .level-box h4 { font-size: 14px; font-weight: 800; margin-bottom: 5px; }
+    .level-box p { font-size: 12px; line-height: 1.45; }
+
+    /* ── STRATEGY LIST ── */
+    .strategy-list { list-style: none; }
+    .strategy-list li {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14.5px;
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .strategy-list li:last-child { border-bottom: none; }
+    .strategy-num {
+      min-width: 30px; height: 30px;
+      background: var(--green);
+      color: #fff;
+      font-weight: 800; font-size: 13px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .strategy-list li strong { color: var(--green-dark); }
+
+    /* ── COMM CARDS ── */
+    .comm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 1rem; }
+    .comm-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      text-align: center;
+      transition: box-shadow 0.2s;
+    }
+    .comm-card:hover { box-shadow: 0 4px 18px rgba(0,0,0,0.07); }
+    .comm-icon { font-size: 2.2rem; color: var(--green-dark); display: block; margin-bottom: 0.6rem; }
+    .comm-card h3 { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 0.4rem; }
+    .comm-card p { font-size: 12.5px; color: var(--text-muted); line-height: 1.5; }
+    .comm-tag {
+      display: inline-block;
+      background: var(--green-light);
+      color: var(--green-dark);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 11px;
+      border-radius: 12px;
+      margin-top: 0.6rem;
+    }
+
+    /* ── REC CARDS ── */
+    .rec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+    .rec-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      transition: box-shadow 0.2s;
+    }
+    .rec-card:hover { box-shadow: 0 4px 18px rgba(0,0,0,0.07); }
+    .rec-num {
+      font-family: 'Fredoka One', sans-serif;
+      font-size: 2.2rem;
+      color: var(--green-mid);
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+    .rec-card h3 { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 0.4rem; }
+    .rec-card p { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--green-darker);
+      color: var(--green-mid);
+      text-align: center;
+      padding: 1.75rem 1.5rem;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    footer span { color: #fff; }
+    footer a { color: var(--green-mid); text-decoration: underline; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .hero { padding: 3rem 1.25rem 4rem; }
+      .content { padding: 1.75rem 1rem 2.5rem; }
+      .section-title { font-size: 1.5rem; }
+      .tab-btn { padding: 12px 14px; font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero" role="banner">
+    <div class="hero-badge">Psicología &amp; Discapacidad</div>
+    <h1>Entendiendo la<br>Discapacidad Intelectual</h1>
+    <p>Una guía clara, amigable y útil sobre estrategias de intervención psicológica para personas con discapacidad intelectual.</p>
+    <div class="hero-pills" role="list">
+      <button class="hero-pill" onclick="switchTab('conceptos')" role="listitem"><i class="ti ti-book" aria-hidden="true"></i> Conceptos básicos</button>
+      <button class="hero-pill" onclick="switchTab('modelo')" role="listitem"><i class="ti ti-bulb" aria-hidden="true"></i> Modelo de apoyo</button>
+      <button class="hero-pill" onclick="switchTab('estrategias')" role="listitem"><i class="ti ti-target" aria-hidden="true"></i> Estrategias</button>
+      <button class="hero-pill" onclick="switchTab('comunicacion')" role="listitem"><i class="ti ti-message-circle" aria-hidden="true"></i> Comunicación</button>
+      <button class="hero-pill" onclick="switchTab('recomendaciones')" role="listitem"><i class="ti ti-check" aria-hidden="true"></i> Recomendaciones</button>
+    </div>
+  </header>
+
+  <!-- NAVIGATION -->
+  <div class="nav-wrap">
+    <nav class="nav-tabs" role="tablist" aria-label="Secciones de la página">
+      <button class="tab-btn active" onclick="switchTab('conceptos')" id="tab-conceptos" role="tab" aria-selected="true" aria-controls="sec-conceptos">
+        <i class="ti ti-book" aria-hidden="true"></i>Conceptos básicos
+      </button>
+      <button class="tab-btn" onclick="switchTab('modelo')" id="tab-modelo" role="tab" aria-selected="false" aria-controls="sec-modelo">
+        <i class="ti ti-bulb" aria-hidden="true"></i>Modelo de comprensión
+      </button>
+      <button class="tab-btn" onclick="switchTab('estrategias')" id="tab-estrategias" role="tab" aria-selected="false" aria-controls="sec-estrategias">
+        <i class="ti ti-target" aria-hidden="true"></i>Estrategias
+      </button>
+      <button class="tab-btn" onclick="switchTab('comunicacion')" id="tab-comunicacion" role="tab" aria-selected="false" aria-controls="sec-comunicacion">
+        <i class="ti ti-message-circle" aria-hidden="true"></i>Comunicación
+      </button>
+      <button class="tab-btn" onclick="switchTab('recomendaciones')" id="tab-recomendaciones" role="tab" aria-selected="false" aria-controls="sec-recomendaciones">
+        <i class="ti ti-check" aria-hidden="true"></i>Recomendaciones
+      </button>
+    </nav>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="content">
+
+    <!-- SECCIÓN 1: CONCEPTOS BÁSICOS -->
+    <section class="section active" id="sec-conceptos" role="tabpanel" aria-labelledby="tab-conceptos">
+      <h2 class="section-title">¿Qué es la discapacidad intelectual?</h2>
+      <p class="section-lead">La discapacidad intelectual es una condición del desarrollo. No es una enfermedad. Es una forma diferente de aprender y entender el mundo.</p>
+
+      <div class="highlight-box">
+        <p>Según la <strong>Asociación Americana de Discapacidades Intelectuales y del Desarrollo (AAIDD)</strong>, la discapacidad intelectual se caracteriza por <strong>limitaciones significativas</strong> tanto en el funcionamiento intelectual como en la conducta adaptativa, originada antes de los 22 años.</p>
+      </div>
+
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-icon"><i class="ti ti-brain" aria-hidden="true"></i></div>
+          <h3>Funcionamiento intelectual</h3>
+          <p>Se relaciona con la capacidad de razonar, aprender, resolver problemas y planificar. Se mide con un coeficiente intelectual (CI) inferior a 70.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon"><i class="ti ti-users" aria-hidden="true"></i></div>
+          <h3>Conducta adaptativa</h3>
+          <p>Son las habilidades para vivir en sociedad: comunicarse, cuidarse, relacionarse con otros y manejar el dinero o el tiempo.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon"><i class="ti ti-calendar-event" aria-hidden="true"></i></div>
+          <h3>Origen temprano</h3>
+          <p>La condición aparece durante el desarrollo, antes de los 22 años. No es causada por accidentes ni enfermedades en la adultez.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon"><i class="ti ti-heart" aria-hidden="true"></i></div>
+          <h3>No define a la persona</h3>
+          <p>Tener discapacidad intelectual no significa no poder aprender. Con los apoyos adecuados, cada persona puede crecer y vivir bien.</p>
+        </div>
+      </div>
+
+      <div class="model-block">
+        <div class="model-header">
+          <span class="model-badge">Niveles de apoyo</span>
+          <h3>Clasificación según la AAIDD</h3>
+        </div>
+        <p>La AAIDD clasifica la discapacidad intelectual no por gravedad, sino por la <strong>intensidad de los apoyos</strong> que necesita cada persona para vivir bien.</p>
+        <div class="levels-grid">
+          <div class="level-box" style="background:#E1F5EE;">
+            <h4 style="color:#085041;">Intermitente</h4>
+            <p style="color:#0F6E56;">Apoyo ocasional en momentos específicos de la vida</p>
+          </div>
+          <div class="level-box" style="background:#9FE1CB;">
+            <h4 style="color:#085041;">Limitado</h4>
+            <p style="color:#04342C;">Apoyo regular y constante en áreas definidas</p>
+          </div>
+          <div class="level-box" style="background:#5DCAA5;">
+            <h4 style="color:#04342C;">Extenso</h4>
+            <p style="color:#04342C;">Apoyo diario en varios entornos de la vida</p>
+          </div>
+          <div class="level-box" style="background:#1D9E75;">
+            <h4 style="color:#E1F5EE;">Generalizado</h4>
+            <p style="color:#9FE1CB;">Apoyo intenso y constante en todos los ámbitos</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: MODELO DE COMPRENSIÓN -->
+    <section class="section" id="sec-modelo" role="tabpanel" aria-labelledby="tab-modelo">
+      <h2 class="section-title">Modelo socio-ecológico de la AAIDD</h2>
+      <p class="section-lead">Este modelo entiende la discapacidad intelectual no como un déficit de la persona, sino como el resultado de la interacción entre la persona y su entorno.</p>
+
+      <div class="model-block">
+        <div class="model-header">
+          <span class="model-badge">Principio clave</span>
+          <h3>La discapacidad disminuye cuando los apoyos aumentan</h3>
+        </div>
+        <p>El modelo propone que con los apoyos correctos en el contexto adecuado, las limitaciones funcionales se reducen y la calidad de vida mejora significativamente.</p>
+        <div class="pilares">
+          <span class="pilar-tag"><i class="ti ti-user" aria-hidden="true"></i> La persona</span>
+          <span class="pilar-tag"><i class="ti ti-home" aria-hidden="true"></i> El entorno</span>
+          <span class="pilar-tag"><i class="ti ti-tool" aria-hidden="true"></i> Los apoyos</span>
+          <span class="pilar-tag"><i class="ti ti-star" aria-hidden="true"></i> Calidad de vida</span>
+        </div>
+      </div>
+
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-icon"><i class="ti ti-puzzle" aria-hidden="true"></i></div>
+          <h3>Dimensión intelectual</h3>
+          <p>Habilidades cognitivas como memoria, razonamiento, atención y resolución de problemas cotidianos.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon"><i class="ti ti-friends" aria-hidden="true"></i></div>
+          <h3>Dimensión social</h3>
+          <p>Capacidad para relacionarse, hacer amigos, participar en la comunidad y comprender normas sociales.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon"><i class="ti ti-run" aria-hidden="true"></i></div>
+          <h3>Dimensión práctica</h3>
+          <p>Habilidades para la vida cotidiana: cocinar, usar el transporte, manejar el dinero y trabajar.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon"><i class="ti ti-heartbeat" aria-hidden="true"></i></div>
+          <h3>Salud y bienestar</h3>
+          <p>Salud física, emocional y psicológica. El bienestar emocional es igual de importante que la salud física.</p>
+        </div>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>Modelo de calidad de vida (Schalock &amp; Verdugo)</strong> — Reconoce 8 dimensiones: bienestar emocional, relaciones interpersonales, bienestar material, desarrollo personal, bienestar físico, autodeterminación, inclusión social y derechos. La intervención debe apuntar a todas ellas.</p>
+      </div>
+
+      <div class="model-block">
+        <div class="model-header">
+          <span class="model-badge">Marco legal</span>
+          <h3>Derechos de las personas con discapacidad intelectual</h3>
+        </div>
+        <p>En Colombia, la <strong>Ley 1618 de 2013</strong> garantiza el pleno ejercicio de los derechos de las personas con discapacidad. Toda intervención psicológica debe estar alineada con el enfoque de derechos y la <strong>Convención de la ONU sobre los Derechos de las Personas con Discapacidad (CDPD)</strong>.</p>
+        <div class="pilares">
+          <span class="pilar-tag">Ley 1618 de 2013</span>
+          <span class="pilar-tag">CDPD - ONU</span>
+          <span class="pilar-tag">Enfoque de derechos</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: ESTRATEGIAS -->
+    <section class="section" id="sec-estrategias" role="tabpanel" aria-labelledby="tab-estrategias">
+      <h2 class="section-title">Estrategias de intervención psicológica</h2>
+      <p class="section-lead">Estas estrategias están basadas en evidencia y pensadas para apoyar el desarrollo de habilidades, la autonomía y el bienestar emocional de cada persona.</p>
+
+      <div class="model-block">
+        <div class="model-header">
+          <span class="model-badge">Base de la intervención</span>
+          <h3>Análisis Aplicado del Comportamiento (ABA)</h3>
+        </div>
+        <p>Usa el refuerzo positivo para enseñar nuevas habilidades y reducir conductas que generan dificultades. Las metas se dividen en pasos pequeños y alcanzables, celebrando cada avance.</p>
+      </div>
+
+      <ul class="strategy-list">
+        <li>
+          <div class="strategy-num" aria-hidden="true">1</div>
+          <div><strong>Entrenamiento en habilidades sociales:</strong> Enseñar cómo iniciar conversaciones, pedir ayuda, resolver conflictos y entender emociones propias y de los demás a través de juego de roles y práctica guiada.</div>
+        </li>
+        <li>
+          <div class="strategy-num" aria-hidden="true">2</div>
+          <div><strong>Terapia cognitivo-conductual (TCC) adaptada:</strong> Técnicas simplificadas con imágenes y lenguaje claro para manejar la ansiedad, el estrés y las emociones difíciles en el día a día.</div>
+        </li>
+        <li>
+          <div class="strategy-num" aria-hidden="true">3</div>
+          <div><strong>Apoyos para la autodeterminación:</strong> Ayudar a la persona a tomar sus propias decisiones, establecer metas personales y desarrollar su identidad y autonomía progresivamente.</div>
+        </li>
+        <li>
+          <div class="strategy-num" aria-hidden="true">4</div>
+          <div><strong>Intervención centrada en la familia:</strong> Trabajar con la familia como equipo. Los cuidadores aprenden cómo apoyar sin sobreproteger, fortaleciendo la independencia de la persona.</div>
+        </li>
+        <li>
+          <div class="strategy-num" aria-hidden="true">5</div>
+          <div><strong>Planificación centrada en la persona (PCP):</strong> La intervención parte de los sueños, fortalezas e intereses de cada persona, no solo de sus limitaciones. La voz de la persona es el centro.</div>
+        </li>
+        <li>
+          <div class="strategy-num" aria-hidden="true">6</div>
+          <div><strong>Psicoeducación:</strong> Explicar a la persona —y a quienes la rodean— qué es la discapacidad intelectual, qué apoyos existen y cómo usarlos bien para vivir mejor.</div>
+        </li>
+        <li>
+          <div class="strategy-num" aria-hidden="true">7</div>
+          <div><strong>Aprendizaje basado en rutinas:</strong> Establecer rutinas predecibles con apoyo visual (horarios con pictogramas) que reducen la ansiedad y favorecen el aprendizaje autónomo.</div>
+        </li>
+        <li>
+          <div class="strategy-num" aria-hidden="true">8</div>
+          <div><strong>Inclusión comunitaria:</strong> Fomentar la participación en actividades sociales, deportivas, culturales y laborales adaptadas, fortaleciendo la identidad y el sentido de pertenencia.</div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- SECCIÓN 4: COMUNICACIÓN -->
+    <section class="section" id="sec-comunicacion" role="tabpanel" aria-labelledby="tab-comunicacion">
+      <h2 class="section-title">Estrategias de comunicación efectiva</h2>
+      <p class="section-lead">Comunicarse bien es la base de cualquier intervención. Estas herramientas ayudan a que la comunicación sea clara, respetuosa y accesible para cada persona.</p>
+
+      <div class="comm-grid">
+        <div class="comm-card">
+          <i class="ti ti-photo comm-icon" aria-hidden="true"></i>
+          <h3>Lectura fácil</h3>
+          <p>Textos con palabras sencillas, frases cortas e imágenes de apoyo que explican el mensaje de forma clara.</p>
+          <span class="comm-tag">Accesibilidad</span>
+        </div>
+        <div class="comm-card">
+          <i class="ti ti-grid-dots comm-icon" aria-hidden="true"></i>
+          <h3>Pictogramas ARASAAC</h3>
+          <p>Imágenes universales gratuitas que representan conceptos, acciones y emociones de forma visual e intuitiva.</p>
+          <span class="comm-tag">Visual</span>
+        </div>
+        <div class="comm-card">
+          <i class="ti ti-device-tablet comm-icon" aria-hidden="true"></i>
+          <h3>Apps de CAA</h3>
+          <p>Aplicaciones como Proloquo2Go, LetMeTalk o Talkitt que facilitan la comunicación aumentativa y alternativa.</p>
+          <span class="comm-tag">Tecnología</span>
+        </div>
+        <div class="comm-card">
+          <i class="ti ti-layout-board comm-icon" aria-hidden="true"></i>
+          <h3>Tableros de comunicación</h3>
+          <p>Tableros físicos o digitales con imágenes y palabras para expresar necesidades, deseos y emociones.</p>
+          <span class="comm-tag">Aumentativa</span>
+        </div>
+        <div class="comm-card">
+          <i class="ti ti-hand-stop comm-icon" aria-hidden="true"></i>
+          <h3>Lengua de señas</h3>
+          <p>Útil para personas con discapacidad intelectual y dificultades motoras en el habla. Facilita la expresión directa.</p>
+          <span class="comm-tag">Gestual</span>
+        </div>
+        <div class="comm-card">
+          <i class="ti ti-device-speaker comm-icon" aria-hidden="true"></i>
+          <h3>Generadores de voz</h3>
+          <p>Dispositivos o apps que convierten texto o imágenes seleccionadas en voz para personas con habla limitada.</p>
+          <span class="comm-tag">Tecnología</span>
+        </div>
+        <div class="comm-card">
+          <i class="ti ti-player-play comm-icon" aria-hidden="true"></i>
+          <h3>Videos en lengua de señas</h3>
+          <p>Contenido educativo interpretado en lengua de señas colombiana (LSC) para mayor comprensión.</p>
+          <span class="comm-tag">Audiovisual</span>
+        </div>
+        <div class="comm-card">
+          <i class="ti ti-checkbox comm-icon" aria-hidden="true"></i>
+          <h3>Listas visuales de tareas</h3>
+          <p>Secuencias de pasos con imágenes para realizar actividades cotidianas de forma autónoma y ordenada.</p>
+          <span class="comm-tag">Autonomía</span>
+        </div>
+      </div>
+
+      <div class="highlight-box" style="margin-top:1.75rem;">
+        <p><strong>Consejo clave para comunicarse:</strong> Habla despacio, usa frases cortas, apoya tus palabras con gestos o imágenes, elimina distracciones y siempre confirma que la persona entendió. Pregunta: <em>"¿Me puedes decir con tus palabras qué entendiste?"</em></p>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 5: RECOMENDACIONES -->
+    <section class="section" id="sec-recomendaciones" role="tabpanel" aria-labelledby="tab-recomendaciones">
+      <h2 class="section-title">Recomendaciones para una intervención efectiva</h2>
+      <p class="section-lead">Estas recomendaciones están basadas en evidencia científica y en el respeto pleno a los derechos de las personas con discapacidad intelectual.</p>
+
+      <div class="rec-grid">
+        <div class="rec-card">
+          <div class="rec-num">01</div>
+          <h3>Parte de las fortalezas</h3>
+          <p>Identifica lo que la persona sí puede hacer. La intervención debe construir sobre sus capacidades, no solo trabajar sus dificultades.</p>
+        </div>
+        <div class="rec-card">
+          <div class="rec-num">02</div>
+          <h3>Lenguaje claro y respetuoso</h3>
+          <p>Usa siempre "persona con discapacidad intelectual". Evita términos negativos o etiquetas médicas desactualizadas.</p>
+        </div>
+        <div class="rec-card">
+          <div class="rec-num">03</div>
+          <h3>Involucra a la persona</h3>
+          <p>La persona debe participar activamente en el diseño de su propio plan de intervención. Sus deseos y opiniones importan.</p>
+        </div>
+        <div class="rec-card">
+          <div class="rec-num">04</div>
+          <h3>Trabajo en equipo</h3>
+          <p>La intervención más efectiva incluye al psicólogo, terapeuta ocupacional, familia, educador y la propia persona trabajando juntos.</p>
+        </div>
+        <div class="rec-card">
+          <div class="rec-num">05</div>
+          <h3>Entorno accesible</h3>
+          <p>Adapta el espacio físico y los materiales. El entorno debe ser predecible, organizado y libre de barreras físicas y comunicativas.</p>
+        </div>
+        <div class="rec-card">
+          <div class="rec-num">06</div>
+          <h3>Rutinas y estructura</h3>
+          <p>Las rutinas claras reducen la ansiedad y mejoran el aprendizaje. Usa apoyos visuales como calendarios con pictogramas.</p>
+        </div>
+        <div class="rec-card">
+          <div class="rec-num">07</div>
+          <h3>Monitorea los avances</h3>
+          <p>Registra los progresos con indicadores concretos y observables. Celebra cada logro, por pequeño que sea.</p>
+        </div>
+        <div class="rec-card">
+          <div class="rec-num">08</div>
+          <h3>Respeta los tiempos</h3>
+          <p>Cada persona tiene su propio ritmo de aprendizaje. No apresures los procesos. La paciencia es parte de la intervención.</p>
+        </div>
+        <div class="rec-card">
+          <div class="rec-num">09</div>
+          <h3>Prevención del abuso</h3>
+          <p>Educa a la persona sobre sus derechos, límites y cómo pedir ayuda. Las personas con DI son más vulnerables a situaciones de abuso.</p>
+        </div>
+        <div class="rec-card">
+          <div class="rec-num">10</div>
+          <h3>Actualización profesional</h3>
+          <p>Los profesionales deben mantenerse actualizados en prácticas basadas en evidencia y enfoques centrados en la persona.</p>
+        </div>
+      </div>
+
+      <div class="highlight-box" style="margin-top:1.75rem;">
+        <p><strong>Recursos recomendados:</strong> AAIDD (aaidd.org) · ARASAAC para pictogramas (arasaac.org) · Feaps Colombia · Instituto Nacional para Sordos - INSOR · Ministerio de Salud de Colombia (minsalud.gov.co)</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer role="contentinfo">
+    <p>Página sobre <span>Discapacidad Intelectual</span> · Intervención Psicológica · Público: <span>Personas con discapacidad</span></p>
+    <p style="margin-top:0.5rem; font-weight:400; color:#9FE1CB;">Basado en el modelo socio-ecológico AAIDD · Ley 1618 de 2013 · CDPD ONU</p>
+  </footer>
+
+  <script>
+    function switchTab(id) {
+      document.querySelectorAll('.tab-btn').forEach(function(b) {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      document.querySelectorAll('.section').forEach(function(s) {
+        s.classList.remove('active');
+      });
+      var tab = document.getElementById('tab-' + id);
+      var sec = document.getElementById('sec-' + id);
+      if (tab) { tab.classList.add('active'); tab.setAttribute('aria-selected', 'true'); }
+      if (sec) { sec.classList.add('active'); }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+
+</body>
+</html>
